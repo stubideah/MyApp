@@ -11,7 +11,7 @@ class Program {
             return;
         }
 
-        // ДОБАВЛЯЕМ ЭТО:
+        // ФИКС ИЗ MASTER (важно!)
         if (year <= 0)
         {
             Console.WriteLine("Год должен быть положительным числом!");
@@ -19,6 +19,16 @@ class Program {
         }
 
         var w = new Wedding();
-        Console.WriteLine(w.GetNameWedding(year));
+
+        // КОД ИЗ ОБЕИХ ВЕТОК:
+        Console.WriteLine($"Текущая: {w.GetNameWedding(year)}");
+
+        // ФИЧА ИЗ feature/next-anniversary
+        var next = w.GetNextAnniversary(year);
+        if (next != year)
+        {
+            Console.WriteLine($"Следующий юбилей: {next} лет - {w.GetNameWedding(next)}");
+            Console.WriteLine($"Осталось лет: {next - year}");
+        }
     }
 }
